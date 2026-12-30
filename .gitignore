@@ -1,0 +1,14 @@
+.DS_Store
+.gradle/
+.gradle-home/
+build/
+out/
+bin/
+.idea/
+*.iml
+__pycache__/
+*.pyc
+
+generate_onion.py
+# Base H2 en modo archivo del backend
+data/
