@@ -45,4 +45,9 @@ public class HttpImplementacionesClient implements ImplementacionesClient {
             throw new ImplementacionesNoDisponibleException("Implementaciones no está disponible");
         }
     }
+
+    @Override
+    public List<TareaImplementaciones> tareas(String codigoProyecto) {
+        throw new UnsupportedOperationException("HU-04 pendiente");
+    }
 }

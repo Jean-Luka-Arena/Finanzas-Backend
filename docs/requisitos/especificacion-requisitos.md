@@ -17,7 +17,7 @@ Gerente de Administración y Finanzas.
 ## Reglas de negocio
 | ID | Regla |
 | --- | --- |
-| RN-01 | Costo = horas reales × `costoHora` del empleado. |
+| RN-01 | Costo = horas reales × `costoHoraAplicado` de la tarea; si Implementaciones no lo informa, `costoHora` actual del empleado. |
 | RN-02 | Facturable (T&M) = horas × tarifa del perfil × (1 + markup/100), redondeado a 2 decimales (HALF_UP) por línea. |
 | RN-03 | El markup por defecto es 30 % (dato ficticio) y se puede cambiar por proyecto; no puede ser negativo. |
 | RN-04 | Llave en mano: el facturable es el precio acordado; los paquetes se definen por monto y entregable, y su suma no lo supera. |

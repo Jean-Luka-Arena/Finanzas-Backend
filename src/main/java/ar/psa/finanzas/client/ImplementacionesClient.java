@@ -8,4 +8,6 @@ public interface ImplementacionesClient {
     List<EmpleadoImplementaciones> empleados();
 
     Optional<ProyectoImplementaciones> proyecto(String codigo);
+
+    List<TareaImplementaciones> tareas(String codigoProyecto);
 }
