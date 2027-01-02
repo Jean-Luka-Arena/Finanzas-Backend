@@ -3,6 +3,7 @@ package ar.psa.finanzas.controller;
 import ar.psa.finanzas.domain.exception.EntidadNoEncontradaException;
 import ar.psa.finanzas.domain.exception.ImplementacionesNoDisponibleException;
 import ar.psa.finanzas.domain.exception.PerfilDuplicadoException;
+import ar.psa.finanzas.domain.exception.ProyectoSinConfigurarException;
 import ar.psa.finanzas.domain.exception.ValidacionException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -31,6 +32,11 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(ImplementacionesNoDisponibleException.class)
     public ResponseEntity<ErrorResponse> sinImplementaciones(ImplementacionesNoDisponibleException e) {
         return error(HttpStatus.SERVICE_UNAVAILABLE, "IMPLEMENTACIONES_NO_DISPONIBLE", e.getMessage());
+    }
+
+    @ExceptionHandler(ProyectoSinConfigurarException.class)
+    public ResponseEntity<ErrorResponse> sinConfigurar(ProyectoSinConfigurarException e) {
+        return error(HttpStatus.CONFLICT, "PROYECTO_SIN_CONFIGURAR", e.getMessage());
     }
 
     private static ResponseEntity<ErrorResponse> error(HttpStatus estado, String codigo, String mensaje) {

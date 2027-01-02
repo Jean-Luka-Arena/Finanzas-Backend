@@ -48,6 +48,15 @@ public class HttpImplementacionesClient implements ImplementacionesClient {
 
     @Override
     public List<TareaImplementaciones> tareas(String codigoProyecto) {
-        throw new UnsupportedOperationException("HU-04 pendiente");
+        try {
+            List<TareaImplementaciones> tareas = http.get()
+                    .uri("/api/proyectos/{codigo}/tareas", codigoProyecto)
+                    .retrieve()
+                    .body(new ParameterizedTypeReference<List<TareaImplementaciones>>() {
+                    });
+            return tareas == null ? List.of() : tareas;
+        } catch (RestClientException e) {
+            throw new ImplementacionesNoDisponibleException("Implementaciones no está disponible");
+        }
     }
 }
