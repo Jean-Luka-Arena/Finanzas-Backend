@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Optional;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.stereotype.Component;
+import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 
@@ -33,6 +34,15 @@ public class HttpImplementacionesClient implements ImplementacionesClient {
 
     @Override
     public Optional<ProyectoImplementaciones> proyecto(String codigo) {
-        throw new UnsupportedOperationException("HU-03 pendiente");
+        try {
+            return Optional.ofNullable(http.get()
+                    .uri("/api/proyectos/{codigo}", codigo)
+                    .retrieve()
+                    .body(ProyectoImplementaciones.class));
+        } catch (HttpClientErrorException.NotFound e) {
+            return Optional.empty();
+        } catch (RestClientException e) {
+            throw new ImplementacionesNoDisponibleException("Implementaciones no está disponible");
+        }
     }
 }
