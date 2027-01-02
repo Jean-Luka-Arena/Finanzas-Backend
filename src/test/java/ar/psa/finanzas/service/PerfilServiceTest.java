@@ -26,6 +26,7 @@ class PerfilServiceTest {
 
     @BeforeEach
     void vaciar() {
+        jdbc.update("DELETE FROM empleado_perfil");
         jdbc.update("DELETE FROM perfil");
     }
 

@@ -11,7 +11,6 @@ import java.math.BigDecimal;
 import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.web.client.TestRestTemplate;
-import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.JdbcTemplate;
 
 public class PerfilSteps {
@@ -22,28 +21,30 @@ public class PerfilSteps {
     @Autowired
     private JdbcTemplate jdbc;
 
-    private ResponseEntity<JsonNode> respuesta;
+    @Autowired
+    private Respuesta respuesta;
 
     @Before
     public void vaciarBase() {
+        jdbc.update("DELETE FROM empleado_perfil");
         jdbc.update("DELETE FROM perfil");
     }
 
     @Dado("que existe el perfil {string} con tarifa {int}")
     public void existeElPerfil(String nombre, int tarifa) {
         crear(nombre, tarifa);
-        assertThat(respuesta.getStatusCode().value()).isEqualTo(201);
+        assertThat(respuesta.estado()).isEqualTo(201);
     }
 
     @Cuando("creo el perfil {string} con tarifa {int}")
     public void crear(String nombre, int tarifa) {
-        respuesta = http.postForEntity("/api/perfiles",
-                Map.of("nombre", nombre, "tarifaHora", tarifa), JsonNode.class);
+        respuesta.guardar(http.postForEntity("/api/perfiles",
+                Map.of("nombre", nombre, "tarifaHora", tarifa), JsonNode.class));
     }
 
     @Entonces("la respuesta tiene estado {int}")
     public void tieneEstado(int estado) {
-        assertThat(respuesta.getStatusCode().value()).isEqualTo(estado);
+        assertThat(respuesta.estado()).isEqualTo(estado);
     }
 
     @Entonces("el perfil {string} figura con tarifa {int}")

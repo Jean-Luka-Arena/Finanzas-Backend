@@ -3,3 +3,8 @@ CREATE TABLE IF NOT EXISTS perfil (
     nombre      VARCHAR(60)   NOT NULL UNIQUE,
     tarifa_hora NUMERIC(14,2) NOT NULL CHECK (tarifa_hora > 0)
 );
+
+CREATE TABLE IF NOT EXISTS empleado_perfil (
+    legajo    VARCHAR(30) PRIMARY KEY,
+    perfil_id BIGINT      NOT NULL REFERENCES perfil (id)
+);
