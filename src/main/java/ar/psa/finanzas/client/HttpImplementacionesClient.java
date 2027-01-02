@@ -2,6 +2,7 @@ package ar.psa.finanzas.client;
 
 import ar.psa.finanzas.domain.exception.ImplementacionesNoDisponibleException;
 import java.util.List;
+import java.util.Optional;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
@@ -28,5 +29,10 @@ public class HttpImplementacionesClient implements ImplementacionesClient {
         } catch (RestClientException e) {
             throw new ImplementacionesNoDisponibleException("Implementaciones no está disponible");
         }
+    }
+
+    @Override
+    public Optional<ProyectoImplementaciones> proyecto(String codigo) {
+        throw new UnsupportedOperationException("HU-03 pendiente");
     }
 }

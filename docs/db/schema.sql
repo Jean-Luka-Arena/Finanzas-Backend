@@ -8,3 +8,10 @@ CREATE TABLE IF NOT EXISTS empleado_perfil (
     legajo    VARCHAR(30) PRIMARY KEY,
     perfil_id BIGINT      NOT NULL REFERENCES perfil (id)
 );
+
+CREATE TABLE IF NOT EXISTS configuracion_cobro (
+    proyecto_codigo VARCHAR(40)   PRIMARY KEY,
+    modalidad       VARCHAR(30)   NOT NULL CHECK (modalidad IN ('TIEMPO_Y_MATERIALES', 'LLAVE_EN_MANO', 'INTERNO')),
+    markup          NUMERIC(14,2) NOT NULL CHECK (markup >= 0),
+    precio_acordado NUMERIC(14,2)
+);
