@@ -17,4 +17,8 @@ public class Respuesta {
     public int estado() {
         return ultima.getStatusCode().value();
     }
+
+    public String codigoDeError() {
+        return ultima.getBody() == null ? "" : ultima.getBody().path("codigo").asText();
+    }
 }

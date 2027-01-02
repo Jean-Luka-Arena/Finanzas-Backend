@@ -1,11 +1,12 @@
 # Datos de horas que expone Implementaciones
 
-> Fuente: código del frontend (`app.js`, tests e2e) y su documentación. No se pudo consultar el OpenAPI desplegado ni se revisó el código de ese backend: **verificar los nombres contra `/v3/api-docs` antes de programar el cliente HTTP.**
+> Fuente: `/v3/api-docs` del servicio desplegado (versión 0.0.2-SNAPSHOT).
 
 ## Endpoints a consumir (solo lectura)
 | Endpoint | Campos que usa Finanzas |
 | --- | --- |
-| `GET /api/proyectos` | `codigo`, `nombre`, `clienteCodigo`, `estado`, `modalidadCobro`, `horasEstimadas`, `horasAcumuladas`, `costoAcumulado` |
+| `GET /api/proyectos` | `codigo`, `nombre`, `clienteCodigo`, `estado`, `modalidadCobro`, `horasAcumuladas`, `costoAcumulado` |
+| `GET /api/proyectos/{codigo}` | además `horasEstimadas` y `tareas` |
 | `GET /api/proyectos/{codigo}/tareas` | `codigo`, `empleadoLegajo`, `tiempoEstimado`, `tiempoReal`, `estado`, `fechaInicio` |
 | `GET /api/empleados` | `legajo`, `nombre`, `costoHora` |
 
@@ -16,6 +17,7 @@
 | Perfil o seniority del empleado | No se puede aplicar tarifa por perfil | Finanzas asigna un perfil a cada legajo |
 | `modalidadCobro` es texto libre | No sirve para decidir cómo calcular | Finanzas configura la modalidad de cada proyecto |
 | Tipo de hora (normal, extra) | Todas valen igual | Fuera de la etapa 1 |
+| Alta de empleados: la API solo los lista | No se pueden cargar desde la API | Cargarlos en la base de Implementaciones |
 | Moneda de `costoHora` | Ambigüedad | Se asume una única moneda |
 
 El modelo de dominio de la tribu define `ImputacionHoras` (con fecha y tipo), pero la API no la expone.

@@ -17,3 +17,4 @@ Característica: Asignación de perfiles
   Escenario: Legajo inexistente
     Cuando asigno el perfil "Senior" al legajo "L-9"
     Entonces la respuesta tiene estado 404
+    Y el código de error es "NO_ENCONTRADO"

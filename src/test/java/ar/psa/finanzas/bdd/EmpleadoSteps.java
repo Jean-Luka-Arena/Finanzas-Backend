@@ -53,4 +53,9 @@ public class EmpleadoSteps {
             assertThat(e.path("perfil").path("nombre").asText()).isEqualTo(perfil);
         });
     }
+
+    @Entonces("el código de error es {string}")
+    public void tieneCodigoDeError(String codigo) {
+        assertThat(respuesta.codigoDeError()).isEqualTo(codigo);
+    }
 }

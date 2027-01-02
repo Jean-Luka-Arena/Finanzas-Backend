@@ -1,10 +1,12 @@
 package ar.psa.finanzas.client;
 
+import ar.psa.finanzas.domain.exception.ImplementacionesNoDisponibleException;
 import java.util.List;
+import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
+import org.springframework.web.client.RestClientException;
 
-/** Pendiente: implementación de HU-02. */
 @Component
 public class HttpImplementacionesClient implements ImplementacionesClient {
 
@@ -16,6 +18,15 @@ public class HttpImplementacionesClient implements ImplementacionesClient {
 
     @Override
     public List<EmpleadoImplementaciones> empleados() {
-        throw new UnsupportedOperationException("HU-02 pendiente");
+        try {
+            List<EmpleadoImplementaciones> empleados = http.get()
+                    .uri("/api/empleados")
+                    .retrieve()
+                    .body(new ParameterizedTypeReference<List<EmpleadoImplementaciones>>() {
+                    });
+            return empleados == null ? List.of() : empleados;
+        } catch (RestClientException e) {
+            throw new ImplementacionesNoDisponibleException("Implementaciones no está disponible");
+        }
     }
 }
